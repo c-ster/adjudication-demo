@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useGameStore } from "@/store/gameStore";
 import { calculateMetrics, compareBranches } from "@/engine/whatif";
 import TacticalMap from "@/components/map/TacticalMap";
+import AnalyticsPanel from "@/components/analytics/AnalyticsPanel";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Modal from "@/components/ui/Modal";
@@ -125,6 +126,9 @@ export default function OutcomesPage() {
           >
             <MetricsGrid metrics={currentMetrics} baseline={baselineMetrics} />
           </Card>
+
+          {/* Analytics Visualizations */}
+          <AnalyticsPanel />
 
           {/* What-If Comparison */}
           {altBranch ? (

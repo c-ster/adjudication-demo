@@ -4,6 +4,7 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 import SituationBrief from "@/components/scenario/SituationBrief";
 import ForceComposition from "@/components/scenario/ForceComposition";
+import AnalyticsPanel from "@/components/analytics/AnalyticsPanel";
 import TacticalMap from "@/components/map/TacticalMap";
 import { useGameStore } from "@/store/gameStore";
 import { calculateFleetReadiness } from "@/engine/maritime";
@@ -35,6 +36,7 @@ export default function SituationalAwarenessPage() {
       <div className="w-[380px] xl:w-[420px] border-l border-navy-600 bg-navy-900 overflow-y-auto flex flex-col">
         <div className="flex-1 p-4 space-y-4 overflow-y-auto">
           <SituationBrief />
+          <AnalyticsPanel />
           <ForceComposition />
         </div>
 
