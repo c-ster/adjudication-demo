@@ -32,10 +32,10 @@ export default function DecisionsPage() {
       <div className="w-[380px] xl:w-[420px] border-l border-navy-600 bg-navy-900 flex flex-col">
         <div className="p-4 border-b border-navy-600">
           <h3 className="text-sm font-semibold text-tech-cyan uppercase tracking-wide">
-            Pending Decisions
+            Courses of Action
           </h3>
           <p className="text-xs text-slate-500 mt-1">
-            {decisions.length} decision{decisions.length !== 1 ? "s" : ""} requiring adjudication
+            {decisions.length} COA{decisions.length !== 1 ? "s" : ""} requiring adjudication
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export default function DecisionsPage() {
           {decisions.length === 0 && (
             <div className="text-center py-8">
               <div className="text-emerald-400 text-lg font-semibold mb-2">
-                All Decisions Adjudicated
+                All COAs Adjudicated
               </div>
               <p className="text-sm text-slate-500">
                 Proceed to adjudicate or view outcomes.

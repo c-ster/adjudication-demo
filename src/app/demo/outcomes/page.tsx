@@ -62,7 +62,7 @@ export default function OutcomesPage() {
                   : "bg-navy-800/80 border border-navy-600 text-slate-400"
               }`}
             >
-              Your Decisions
+              Your COA Decisions
             </button>
             <button
               onClick={() => switchBranch(altBranch.id)}
@@ -85,7 +85,7 @@ export default function OutcomesPage() {
             Outcomes &amp; What-If Analysis
           </h3>
           <p className="text-xs text-slate-500 mt-1">
-            {currentState.resolvedDecisions.length} decisions adjudicated
+            {currentState.resolvedDecisions.length} COAs adjudicated
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export default function OutcomesPage() {
           {/* Decision Summary */}
           <div>
             <div className="text-[10px] font-mono text-slate-500 uppercase mb-2">
-              Your Decisions
+              Your COA Decisions
             </div>
             {currentState.resolvedDecisions.map((dec) => (
               <div

@@ -49,8 +49,8 @@ export const SCENARIO_REGION = "South China Sea — Scarborough Shoal / Spratly 
 
 export const STEPS = [
   { id: 1, label: "Situational Awareness", path: "/demo" },
-  { id: 2, label: "Review Decisions", path: "/demo/decisions" },
-  { id: 3, label: "Adjudicate", path: "/demo/adjudicate" },
+  { id: 2, label: "Review COAs", path: "/demo/decisions" },
+  { id: 3, label: "Adjudicate COAs", path: "/demo/adjudicate" },
   { id: 4, label: "Outcomes & What-If", path: "/demo/outcomes" },
 ] as const;
 

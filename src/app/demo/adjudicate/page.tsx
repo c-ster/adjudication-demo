@@ -82,10 +82,10 @@ export default function AdjudicatePage() {
           <div className="flex-1 flex flex-col items-center justify-center p-8">
             <div className="text-4xl mb-4">&#9989;</div>
             <h3 className="text-xl font-semibold text-emerald-400 mb-2">
-              All Decisions Adjudicated
+              All COAs Adjudicated
             </h3>
             <p className="text-sm text-slate-400 text-center mb-6 max-w-sm">
-              {resolved.length} decision{resolved.length !== 1 ? "s" : ""} have
+              {resolved.length} COA{resolved.length !== 1 ? "s" : ""} have
               been processed. View the outcomes and explore what-if scenarios.
             </p>
             <div className="space-y-2 w-full max-w-xs">
