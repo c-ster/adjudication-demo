@@ -1,21 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useGameStore } from "@/store/gameStore";
 import AdjudicationPanel from "@/components/adjudication/AdjudicationPanel";
+import TacticalMap from "@/components/map/TacticalMap";
 import DecisionCard from "@/components/decisions/DecisionCard";
 import Button from "@/components/ui/Button";
-
-const TacticalMap = dynamic(() => import("@/components/map/TacticalMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-full bg-navy-900 flex items-center justify-center">
-      <span className="text-slate-500 font-mono text-sm">Loading tactical map...</span>
-    </div>
-  ),
-});
 
 export default function AdjudicatePage() {
   const getActiveState = useGameStore((s) => s.getActiveState);
@@ -56,7 +47,7 @@ export default function AdjudicatePage() {
               onClick={() => setSelectedId(dec.id)}
               className={`block w-full text-left px-3 py-2 rounded-lg text-xs transition-all ${
                 selectedId === dec.id
-                  ? "bg-cyan-600/30 border border-cyan-500/50 text-cyan-300"
+                  ? "bg-tech-cyan/20 border border-tech-cyan/50 text-tech-cyan"
                   : "bg-navy-800/80 border border-navy-600 text-slate-400 hover:border-navy-500"
               }`}
             >

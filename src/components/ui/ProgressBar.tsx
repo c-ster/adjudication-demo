@@ -13,7 +13,7 @@ interface ProgressBarProps {
 }
 
 function getBarColor(value: number, colorThresholds: boolean): string {
-  if (!colorThresholds) return "bg-cyan-500";
+  if (!colorThresholds) return "bg-tech-cyan";
   if (value > 0.6) return "bg-emerald-500";
   if (value > 0.3) return "bg-amber-500";
   return "bg-red-500";

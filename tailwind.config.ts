@@ -11,18 +11,29 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        // Military theme
+        // NPSF Brand Primary
+        nps: {
+          navy: "#002D72",
+          "navy-light": "#1a4a8a",
+          gold: "#FFDD00",
+          "gold-dim": "#bfa600",
+        },
+        // NPSF Brand Secondary
+        "tech-cyan": "#00B5E2",
+        "tech-cyan-light": "#66d4f0",
+        "military-green": "#007A33",
+        // Dark mode surfaces (navy-tinted)
         navy: {
-          950: "#0a0e1a",
-          900: "#0f1629",
+          950: "#0d1520",
+          900: "#111d2e",
           800: "#162040",
           700: "#1e2d56",
           600: "#283d6e",
         },
-        // Blue force
+        // Force markers (use tech-cyan for blue force per brand)
         force: {
-          blue: "#22d3ee",
-          "blue-dim": "#0e7490",
+          blue: "#00B5E2",
+          "blue-dim": "#0080a0",
           red: "#ef4444",
           "red-dim": "#991b1b",
           neutral: "#94a3b8",
@@ -30,20 +41,30 @@ const config: Config = {
         // Status colors
         status: {
           operational: "#22c55e",
-          damaged: "#f59e0b",
+          damaged: "#FFDD00",
           critical: "#ef4444",
           destroyed: "#6b7280",
         },
-        // Accent
+        // Accent (NPSF gold as hero accent per brand rules)
         accent: {
-          cyan: "#22d3ee",
-          amber: "#f59e0b",
+          cyan: "#00B5E2",
+          gold: "#FFDD00",
           emerald: "#22c55e",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ['"Freight Sans Pro"', "Calibri", "Inter", "system-ui", "sans-serif"],
+        serif: ['"Freight Text Pro"', "Georgia", "serif"],
         mono: ["JetBrains Mono", "monospace"],
+      },
+      borderRadius: {
+        brand: "0.75rem",
+      },
+      boxShadow: {
+        "nps-sm": "0 2px 8px -2px hsl(216 100% 22% / 0.10)",
+        "nps-md": "0 8px 16px -4px hsl(216 100% 22% / 0.15)",
+        "nps-lg": "0 16px 32px -8px hsl(216 100% 22% / 0.20)",
+        "nps-glow": "0 0 20px hsl(195 90% 50% / 0.30)",
       },
       animation: {
         "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",

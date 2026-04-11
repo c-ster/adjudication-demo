@@ -15,13 +15,13 @@ export default function ForceComposition() {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-sm font-semibold text-cyan-400 uppercase tracking-wide">
+      <h3 className="text-sm font-semibold text-tech-cyan uppercase tracking-wide">
         Force Composition
       </h3>
 
       {/* Blue Forces */}
       <div>
-        <div className="text-[10px] font-mono text-cyan-400 uppercase mb-2 flex items-center gap-2">
+        <div className="text-[10px] font-mono text-tech-cyan uppercase mb-2 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-cyan-400" />
           Blue Force — {blueNaval.length + blueGround.length} units
         </div>

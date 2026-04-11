@@ -4,25 +4,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* NPSF Brand Tokens — Dark Mode
+ * Navy #002D72, Gold #FFDD00, Aqua #00B5E2
+ * Dark mode shifts primary to cyan for contrast per brand spec */
 :root {
-  --background: #0a0e1a;
-  --foreground: #f1f5f9;
+  --background: #0d1520;
+  --foreground: #f2f2f2;
+  --nps-navy: 216 100% 22%;
+  --nps-gold: 51 100% 50%;
+  --tech-cyan: 195 90% 50%;
+  --card: #111d2e;
+  --border: #1e2d56;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Freight Sans Pro", Calibri, "Inter", system-ui, sans-serif;
 }
 
-/* Scrollbar styling for command-center aesthetic */
+/* Scrollbar — navy-tinted */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f1629;
+  background: #111d2e;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -34,24 +42,19 @@ body {
   background: #3b5998;
 }
 
-/* Mapbox overrides for dark theme */
-.mapboxgl-ctrl-attrib {
+/* Leaflet overrides for dark theme */
+.leaflet-control-attribution {
   display: none !important;
 }
 
-.mapboxgl-ctrl-group {
-  background: #162040 !important;
-  border: 1px solid #283d6e !important;
-}
-
-.mapboxgl-ctrl-group button {
-  filter: invert(1);
-}
-
-/* Glow effects */
+/* NPSF Glow effects — using brand aqua/gold */
 @layer utilities {
   .glow-cyan {
-    box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+    box-shadow: 0 0 15px hsl(195 90% 50% / 0.30);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 15px hsl(51 100% 50% / 0.30);
   }
 
   .glow-red {
@@ -59,14 +62,27 @@ body {
   }
 
   .glow-amber {
-    box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 0 15px hsl(51 100% 50% / 0.25);
   }
 
   .text-glow-cyan {
-    text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+    text-shadow: 0 0 10px hsl(195 90% 50% / 0.5);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(51 100% 50% / 0.5);
   }
 
   .border-glow {
-    box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.05);
+    box-shadow: inset 0 0 20px hsl(195 90% 50% / 0.05);
+  }
+
+  /* NPSF gradient backgrounds */
+  .bg-gradient-navy {
+    background: linear-gradient(135deg, hsl(216 100% 22%) 0%, hsl(216 80% 32%) 100%);
+  }
+
+  .bg-gradient-tech {
+    background: linear-gradient(135deg, hsl(195 90% 50%) 0%, hsl(220 90% 15%) 100%);
   }
 }

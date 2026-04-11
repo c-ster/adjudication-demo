@@ -1,21 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useGameStore } from "@/store/gameStore";
 import DecisionCard from "@/components/decisions/DecisionCard";
+import TacticalMap from "@/components/map/TacticalMap";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
-
-const TacticalMap = dynamic(() => import("@/components/map/TacticalMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-full bg-navy-900 flex items-center justify-center">
-      <span className="text-slate-500 font-mono text-sm">Loading tactical map...</span>
-    </div>
-  ),
-});
 
 export default function DecisionsPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -40,7 +31,7 @@ export default function DecisionsPage() {
       {/* Decision Sidebar — right */}
       <div className="w-[380px] xl:w-[420px] border-l border-navy-600 bg-navy-900 flex flex-col">
         <div className="p-4 border-b border-navy-600">
-          <h3 className="text-sm font-semibold text-cyan-400 uppercase tracking-wide">
+          <h3 className="text-sm font-semibold text-tech-cyan uppercase tracking-wide">
             Pending Decisions
           </h3>
           <p className="text-xs text-slate-500 mt-1">

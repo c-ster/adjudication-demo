@@ -1,23 +1,14 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useGameStore } from "@/store/gameStore";
 import { calculateMetrics, compareBranches } from "@/engine/whatif";
+import TacticalMap from "@/components/map/TacticalMap";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Modal from "@/components/ui/Modal";
 import { BranchMetrics } from "@/engine/types";
-
-const TacticalMap = dynamic(() => import("@/components/map/TacticalMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-full bg-navy-900 flex items-center justify-center">
-      <span className="text-slate-500 font-mono text-sm">Loading tactical map...</span>
-    </div>
-  ),
-});
 
 export default function OutcomesPage() {
   const {
@@ -66,7 +57,7 @@ export default function OutcomesPage() {
               onClick={() => switchBranch(null)}
               className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                 !activeBranchId
-                  ? "bg-cyan-600/30 border border-cyan-500/50 text-cyan-300"
+                  ? "bg-tech-cyan/20 border border-tech-cyan/50 text-tech-cyan"
                   : "bg-navy-800/80 border border-navy-600 text-slate-400"
               }`}
             >
@@ -89,7 +80,7 @@ export default function OutcomesPage() {
       {/* Outcomes Sidebar */}
       <div className="w-[420px] xl:w-[480px] border-l border-navy-600 bg-navy-900 flex flex-col overflow-y-auto">
         <div className="p-4 border-b border-navy-600">
-          <h3 className="text-sm font-semibold text-cyan-400 uppercase tracking-wide">
+          <h3 className="text-sm font-semibold text-tech-cyan uppercase tracking-wide">
             Outcomes &amp; What-If Analysis
           </h3>
           <p className="text-xs text-slate-500 mt-1">
@@ -127,7 +118,7 @@ export default function OutcomesPage() {
           {/* Current Metrics */}
           <Card
             header={
-              <span className="text-xs font-mono text-cyan-400 uppercase">
+              <span className="text-xs font-mono text-tech-cyan uppercase">
                 Current Outcome Metrics
               </span>
             }
@@ -318,7 +309,7 @@ function ComparisonGrid({
         return (
           <div key={row.label} className="grid grid-cols-3 gap-2 items-center px-2 py-1.5 bg-navy-800/30 rounded">
             <div className="text-xs text-slate-400">{row.label}</div>
-            <div className="text-center text-sm font-mono text-cyan-400">
+            <div className="text-center text-sm font-mono text-tech-cyan">
               {row.isRatio ? row.a.toFixed(2) : `${Math.round(row.a * 100)}%`}
             </div>
             <div className="text-center">

@@ -23,7 +23,7 @@ export default function StepIndicator({ currentStep }: StepIndicatorProps) {
                 <div
                   className={cn(
                     "w-8 sm:w-12 h-px",
-                    isCompleted ? "bg-cyan-500" : "bg-navy-600"
+                    isCompleted ? "bg-tech-cyan" : "bg-navy-600"
                   )}
                 />
               )}
@@ -38,7 +38,7 @@ export default function StepIndicator({ currentStep }: StepIndicatorProps) {
                     className={cn(
                       "text-xs font-medium hidden md:block",
                       isActive
-                        ? "text-cyan-400"
+                        ? "text-tech-cyan"
                         : isCompleted
                         ? "text-slate-300"
                         : "text-slate-500"
@@ -80,8 +80,8 @@ function StepBadge({
     <div
       className={cn(
         "w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all",
-        isActive && "bg-cyan-600 text-white glow-cyan",
-        isCompleted && "bg-cyan-600/30 text-cyan-400 border border-cyan-500/50",
+        isActive && "bg-tech-cyan text-white glow-cyan",
+        isCompleted && "bg-tech-cyan/30 text-tech-cyan border border-tech-cyan/50",
         !isActive && !isCompleted && "bg-navy-700 text-slate-500 border border-navy-600"
       )}
     >

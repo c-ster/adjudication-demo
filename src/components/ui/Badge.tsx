@@ -22,7 +22,7 @@ const variantStyles: Record<BadgeVariant, string> = {
   damaged: "bg-amber-500/20 text-amber-400 border-amber-500/30",
   critical: "bg-red-500/20 text-red-400 border-red-500/30",
   destroyed: "bg-gray-500/20 text-gray-400 border-gray-500/30",
-  blue: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+  blue: "bg-sky-500/20 text-tech-cyan border-sky-500/30",
   red: "bg-red-500/20 text-red-400 border-red-500/30",
   maritime: "bg-blue-500/20 text-blue-400 border-blue-500/30",
   ground: "bg-green-500/20 text-green-400 border-green-500/30",
@@ -62,7 +62,7 @@ export default function Badge({
             (variant === "damaged" || variant === "medium") && "bg-amber-400",
             (variant === "critical" || variant === "high") && "bg-red-400",
             variant === "destroyed" && "bg-gray-400",
-            variant === "blue" && "bg-cyan-400",
+            variant === "blue" && "bg-sky-400",
             variant === "default" && "bg-slate-400"
           )}
         />

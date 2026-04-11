@@ -33,7 +33,7 @@ export default function Card({
       className={cn(
         "rounded-lg border border-navy-600 bg-navy-800 overflow-hidden transition-all duration-200",
         onClick && "cursor-pointer hover:border-navy-500 hover:bg-navy-700",
-        selected && "border-cyan-500/60 bg-navy-700",
+        selected && "border-tech-cyan/60 bg-navy-700",
         selected && "glow-cyan",
         !selected && glowClass,
         className

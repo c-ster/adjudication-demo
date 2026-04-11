@@ -1,23 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import SituationBrief from "@/components/scenario/SituationBrief";
 import ForceComposition from "@/components/scenario/ForceComposition";
+import TacticalMap from "@/components/map/TacticalMap";
 import { useGameStore } from "@/store/gameStore";
 import { calculateFleetReadiness } from "@/engine/maritime";
 import { calculateForceEffectiveness } from "@/engine/ground";
 import { calculateOverallSupplyStatus } from "@/engine/logistics";
-
-const TacticalMap = dynamic(() => import("@/components/map/TacticalMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-full bg-navy-900 flex items-center justify-center">
-      <span className="text-slate-500 font-mono text-sm">Loading tactical map...</span>
-    </div>
-  ),
-});
 
 export default function SituationalAwarenessPage() {
   const getActiveState = useGameStore((s) => s.getActiveState);

@@ -7,7 +7,7 @@ export default function SituationBrief() {
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-sm font-semibold text-cyan-400 uppercase tracking-wide mb-2">
+        <h3 className="text-sm font-semibold text-tech-cyan uppercase tracking-wide mb-2">
           Situation Brief
         </h3>
         <p className="text-sm text-slate-300 leading-relaxed">
@@ -16,8 +16,8 @@ export default function SituationBrief() {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-navy-900/50 rounded-lg p-3 border border-cyan-500/20">
-          <div className="text-[10px] font-mono text-cyan-400 uppercase mb-1">
+        <div className="bg-navy-900/50 rounded-lg p-3 border border-tech-cyan/20">
+          <div className="text-[10px] font-mono text-tech-cyan uppercase mb-1">
             Blue Objective
           </div>
           <p className="text-xs text-slate-300">{SCENARIO_BRIEF.blueObjective}</p>

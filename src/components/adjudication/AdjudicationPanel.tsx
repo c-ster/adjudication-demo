@@ -65,7 +65,7 @@ export default function AdjudicationPanel({
 
       {/* Live Assessment */}
       <div className="bg-navy-900/50 rounded-lg border border-navy-600 p-4 space-y-3">
-        <div className="text-xs font-mono text-cyan-400 uppercase">
+        <div className="text-xs font-mono text-tech-cyan uppercase">
           Combat Assessment ({liveResult.modelUsed.replace("_", " ")})
         </div>
 
@@ -74,7 +74,7 @@ export default function AdjudicationPanel({
             <div className="text-[10px] text-slate-500 uppercase mb-1">
               Success Probability
             </div>
-            <div className="text-2xl font-bold font-mono text-cyan-400">
+            <div className="text-2xl font-bold font-mono text-tech-cyan">
               {Math.round(liveResult.successProbability * 100)}%
             </div>
             <ProgressBar
