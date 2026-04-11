@@ -6,44 +6,40 @@ import { useGameStore } from "@/store/gameStore";
 import { calculateMetrics, compareBranches } from "@/engine/whatif";
 import TacticalMap from "@/components/map/TacticalMap";
 import AnalyticsPanel from "@/components/analytics/AnalyticsPanel";
+import OutcomeNarrative from "@/components/outcomes/OutcomeNarrative";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import Modal from "@/components/ui/Modal";
 import { BranchMetrics } from "@/engine/types";
 
 export default function OutcomesPage() {
   const {
     currentState,
-    initialState,
     branches,
     baselineMetrics,
     createWhatIfBranch,
     switchBranch,
     activeBranchId,
-    getActiveMetrics,
     resetScenario,
   } = useGameStore();
 
-  const [showWhatIfModal, setShowWhatIfModal] = useState(false);
-  const [whatIfName, setWhatIfName] = useState("Alternate Timeline");
+  const currentMetrics = useMemo(
+    () => calculateMetrics(currentState),
+    [currentState]
+  );
 
-  const currentMetrics = useMemo(() => calculateMetrics(currentState), [currentState]);
-  const activeMetrics = getActiveMetrics();
+  const resolved = currentState.resolvedDecisions;
+  const hasResolved = resolved.length > 0;
+  const altBranch =
+    branches.length > 0 ? branches[branches.length - 1] : null;
 
-  // Build default what-if: flip all decisions
+  // Create what-if by flipping all decisions
   const handleCreateWhatIf = () => {
     const overrides: Record<string, "approved" | "rejected" | "modified"> = {};
-    currentState.resolvedDecisions.forEach((d) => {
+    resolved.forEach((d) => {
       overrides[d.id] = d.resolution === "approved" ? "rejected" : "approved";
     });
-
-    createWhatIfBranch(whatIfName, overrides);
-    setShowWhatIfModal(false);
+    createWhatIfBranch("Alternate Timeline", overrides);
   };
-
-  const yourBranch = currentMetrics;
-  const altBranch = branches.length > 0 ? branches[branches.length - 1] : null;
-  const deltas = altBranch ? compareBranches(yourBranch, altBranch.metrics) : null;
 
   return (
     <div className="h-full flex">
@@ -62,7 +58,7 @@ export default function OutcomesPage() {
                   : "bg-navy-800/80 border border-navy-600 text-slate-400"
               }`}
             >
-              Your COA Decisions
+              Your COA Outcomes
             </button>
             <button
               onClick={() => switchBranch(altBranch.id)}
@@ -79,23 +75,23 @@ export default function OutcomesPage() {
       </div>
 
       {/* Outcomes Sidebar */}
-      <div className="w-[420px] xl:w-[480px] border-l border-navy-600 bg-navy-900 flex flex-col overflow-y-auto">
+      <div className="w-[420px] xl:w-[480px] border-l border-navy-600 bg-navy-900 flex flex-col">
         <div className="p-4 border-b border-navy-600">
           <h3 className="text-sm font-semibold text-tech-cyan uppercase tracking-wide">
             Outcomes &amp; What-If Analysis
           </h3>
           <p className="text-xs text-slate-500 mt-1">
-            {currentState.resolvedDecisions.length} COAs adjudicated
+            {resolved.length} COA{resolved.length !== 1 ? "s" : ""} adjudicated
           </p>
         </div>
 
         <div className="flex-1 p-4 space-y-4 overflow-y-auto">
-          {/* Decision Summary */}
+          {/* COA Resolution Summary */}
           <div>
             <div className="text-[10px] font-mono text-slate-500 uppercase mb-2">
-              Your COA Decisions
+              COA Resolutions
             </div>
-            {currentState.resolvedDecisions.map((dec) => (
+            {resolved.map((dec) => (
               <div
                 key={dec.id}
                 className="flex items-center justify-between text-xs px-3 py-2 bg-navy-800/50 rounded-lg mb-1.5"
@@ -116,11 +112,20 @@ export default function OutcomesPage() {
             ))}
           </div>
 
+          {/* Outcome Narrative — "what actually happened" */}
+          {hasResolved && (
+            <OutcomeNarrative
+              resolvedDecisions={resolved}
+              metrics={currentMetrics}
+              baselineMetrics={baselineMetrics}
+            />
+          )}
+
           {/* Current Metrics */}
           <Card
             header={
               <span className="text-xs font-mono text-tech-cyan uppercase">
-                Current Outcome Metrics
+                Outcome Metrics
               </span>
             }
           >
@@ -130,68 +135,87 @@ export default function OutcomesPage() {
           {/* Analytics Visualizations */}
           <AnalyticsPanel />
 
-          {/* What-If Comparison */}
-          {altBranch ? (
-            <Card
-              header={
-                <span className="text-xs font-mono text-amber-400 uppercase">
-                  What-If Comparison: {altBranch.name}
-                </span>
-              }
-              glow="amber"
-            >
-              <div className="space-y-3">
-                <div className="text-xs text-slate-400 mb-2">
-                  All decisions flipped — what would have happened?
-                </div>
-                <ComparisonGrid yours={currentMetrics} alternate={altBranch.metrics} />
+          {/* What-If Section — always visible when COAs are resolved */}
+          {hasResolved && (
+            <div className="border-t border-navy-600 pt-4">
+              <div className="text-[10px] font-mono text-nps-gold uppercase mb-3">
+                What-If Analysis
               </div>
-            </Card>
-          ) : (
-            <div className="text-center py-6 border border-dashed border-navy-600 rounded-lg">
-              <p className="text-sm text-slate-500 mb-3">
-                Explore alternate timelines
-              </p>
-              <Button
-                variant="amber"
-                onClick={() => setShowWhatIfModal(true)}
-                disabled={currentState.resolvedDecisions.length === 0}
-              >
-                Create What-If Branch
-              </Button>
+
+              {!altBranch ? (
+                <div className="bg-navy-800/50 rounded-lg border border-dashed border-nps-gold/30 p-4 text-center">
+                  <p className="text-sm text-slate-400 mb-2">
+                    What if you had made different decisions?
+                  </p>
+                  <p className="text-xs text-slate-500 mb-4">
+                    Create an alternate timeline where all COA resolutions are
+                    flipped — approved COAs become rejected, and vice versa.
+                    Compare the two outcomes side by side to see how your
+                    decisions shaped the operational picture.
+                  </p>
+                  <Button variant="amber" size="lg" onClick={handleCreateWhatIf}>
+                    Create Alternate Timeline
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <Card
+                    header={
+                      <span className="text-xs font-mono text-nps-gold uppercase">
+                        Comparison: Your COAs vs. {altBranch.name}
+                      </span>
+                    }
+                    glow="amber"
+                  >
+                    <p className="text-xs text-slate-400 mb-3">
+                      All COA resolutions flipped — showing what would have
+                      happened under the opposite decisions.
+                    </p>
+                    <ComparisonGrid
+                      yours={currentMetrics}
+                      alternate={altBranch.metrics}
+                    />
+                  </Card>
+
+                  {/* Toggle map between branches */}
+                  <div className="flex gap-2 mt-2">
+                    <Button
+                      variant={!activeBranchId ? "primary" : "outline"}
+                      size="sm"
+                      className="flex-1"
+                      onClick={() => switchBranch(null)}
+                    >
+                      View Your Outcomes
+                    </Button>
+                    <Button
+                      variant={activeBranchId ? "amber" : "outline"}
+                      size="sm"
+                      className="flex-1"
+                      onClick={() => switchBranch(altBranch.id)}
+                    >
+                      View Alternate
+                    </Button>
+                  </div>
+                </>
+              )}
             </div>
           )}
 
-          {/* Extra what-if */}
-          {altBranch && !branches.find((b) => b.name === "All Rejected") && (
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => {
-                const overrides: Record<string, "rejected"> = {};
-                currentState.resolvedDecisions.forEach((d) => {
-                  overrides[d.id] = "rejected";
-                });
-                createWhatIfBranch("All Rejected", overrides);
-              }}
-            >
-              Create Another: All Rejected
-            </Button>
+          {/* No resolved COAs — guide user back */}
+          {!hasResolved && (
+            <div className="text-center py-8">
+              <p className="text-slate-500 mb-4">
+                No COAs have been adjudicated yet. Complete Step 3 first.
+              </p>
+              <Link href="/demo/adjudicate">
+                <Button>Go to Adjudicate COAs</Button>
+              </Link>
+            </div>
           )}
         </div>
 
-        {/* Bottom */}
-        <div className="p-4 border-t border-navy-600 space-y-2">
-          {!altBranch && currentState.resolvedDecisions.length > 0 && (
-            <Button
-              variant="amber"
-              size="lg"
-              className="w-full"
-              onClick={() => setShowWhatIfModal(true)}
-            >
-              Create What-If Branch
-            </Button>
-          )}
+        {/* Bottom Actions */}
+        <div className="p-4 border-t border-navy-600">
           <Button
             variant="outline"
             size="lg"
@@ -205,43 +229,6 @@ export default function OutcomesPage() {
           </Button>
         </div>
       </div>
-
-      {/* What-If Modal */}
-      <Modal
-        open={showWhatIfModal}
-        onClose={() => setShowWhatIfModal(false)}
-        title="Create What-If Branch"
-      >
-        <div className="space-y-4">
-          <p className="text-sm text-slate-400">
-            This will create an alternate timeline where all your decisions are
-            flipped (approved &#8596; rejected). You can then compare the two
-            outcomes side by side.
-          </p>
-          <div>
-            <label className="text-xs text-slate-400 block mb-1">
-              Branch Name
-            </label>
-            <input
-              type="text"
-              value={whatIfName}
-              onChange={(e) => setWhatIfName(e.target.value)}
-              className="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-cyan-500 focus:outline-none"
-            />
-          </div>
-          <div className="flex gap-3 justify-end">
-            <Button
-              variant="ghost"
-              onClick={() => setShowWhatIfModal(false)}
-            >
-              Cancel
-            </Button>
-            <Button variant="amber" onClick={handleCreateWhatIf}>
-              Create Branch
-            </Button>
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 }
@@ -254,12 +241,12 @@ function MetricsGrid({
   baseline: BranchMetrics;
 }) {
   const items = [
-    { label: "Blue Naval Readiness", value: metrics.blueNavalReadiness, base: baseline.blueNavalReadiness, color: "cyan" },
-    { label: "Red Naval Readiness", value: metrics.redNavalReadiness, base: baseline.redNavalReadiness, color: "red" },
-    { label: "Blue Ground Eff.", value: metrics.blueGroundEffectiveness, base: baseline.blueGroundEffectiveness, color: "cyan" },
-    { label: "Supply Status", value: metrics.supplyStatus, base: baseline.supplyStatus, color: "amber" },
-    { label: "Force Ratio", value: metrics.forceRatio, base: baseline.forceRatio, color: "cyan", isRatio: true },
-    { label: "Mission Success", value: metrics.missionSuccessProbability, base: baseline.missionSuccessProbability, color: "emerald" },
+    { label: "Blue Naval Readiness", value: metrics.blueNavalReadiness, base: baseline.blueNavalReadiness, color: "text-tech-cyan" },
+    { label: "Red Naval Readiness", value: metrics.redNavalReadiness, base: baseline.redNavalReadiness, color: "text-red-400" },
+    { label: "Blue Ground Eff.", value: metrics.blueGroundEffectiveness, base: baseline.blueGroundEffectiveness, color: "text-tech-cyan" },
+    { label: "Supply Status", value: metrics.supplyStatus, base: baseline.supplyStatus, color: "text-amber-400" },
+    { label: "Force Ratio", value: metrics.forceRatio, base: baseline.forceRatio, color: "text-tech-cyan", isRatio: true },
+    { label: "Mission Success", value: metrics.missionSuccessProbability, base: baseline.missionSuccessProbability, color: "text-emerald-400" },
   ];
 
   return (
@@ -268,7 +255,7 @@ function MetricsGrid({
         const delta = item.value - item.base;
         return (
           <div key={item.label} className="bg-navy-900/50 rounded px-2 py-2 text-center">
-            <div className={`text-lg font-bold font-mono text-${item.color}-400`}>
+            <div className={`text-lg font-bold font-mono ${item.color}`}>
               {item.isRatio ? item.value.toFixed(2) : `${Math.round(item.value * 100)}%`}
             </div>
             {Math.abs(delta) > 0.001 && (
@@ -304,12 +291,11 @@ function ComparisonGrid({
     <div className="space-y-2">
       <div className="grid grid-cols-3 gap-2 text-[10px] font-mono text-slate-500 uppercase px-2">
         <div>Metric</div>
-        <div className="text-center text-cyan-500">Yours</div>
-        <div className="text-center text-amber-500">Alternate</div>
+        <div className="text-center text-tech-cyan">Your COAs</div>
+        <div className="text-center text-nps-gold">Alternate</div>
       </div>
       {rows.map((row) => {
         const delta = row.b - row.a;
-        const better = row.invert ? delta > 0 : delta < 0; // For red readiness, lower alternate is better for blue
         return (
           <div key={row.label} className="grid grid-cols-3 gap-2 items-center px-2 py-1.5 bg-navy-800/30 rounded">
             <div className="text-xs text-slate-400">{row.label}</div>
@@ -317,7 +303,7 @@ function ComparisonGrid({
               {row.isRatio ? row.a.toFixed(2) : `${Math.round(row.a * 100)}%`}
             </div>
             <div className="text-center">
-              <span className="text-sm font-mono text-amber-400">
+              <span className="text-sm font-mono text-nps-gold">
                 {row.isRatio ? row.b.toFixed(2) : `${Math.round(row.b * 100)}%`}
               </span>
               {Math.abs(delta) > 0.001 && (
