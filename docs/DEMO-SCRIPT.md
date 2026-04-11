@@ -62,7 +62,7 @@
 
 **What to say:**
 
-> "We have three decisions requiring adjudication — spanning maritime, ground, and logistics domains. This is where the white cell adjudicator would normally review each move."
+> "We have three Courses of Action requiring adjudication — spanning maritime, ground, and logistics domains. This is where the white cell adjudicator would normally review each proposed COA."
 
 **Actions to demonstrate:**
 1. **Click the first card** — "Maritime Strike on Red Surface Group"
@@ -76,42 +76,47 @@
 
 **Key talking point:**
 
-> "Each decision has been run through Lanchester's Square Law combat models, producing probability estimates. But the system doesn't decide — it presents the analysis and recommendations, and the human adjudicator makes the call."
+> "Each COA has been run through Lanchester's Square Law combat models, producing probability estimates. But the system doesn't decide — it presents the analysis and recommendations, and the human adjudicator makes the call."
 
 **Action**: Click **"Proceed to Adjudicate"**
 
 ---
 
-## Step 3: Adjudicate (3-4 minutes — the interactive part)
+## Step 3: Adjudicate COAs (3-4 minutes — the interactive part)
 
-**What's on screen**: Map (left 55%), full adjudication panel (right 45%). The first decision is auto-selected.
+**What's on screen**: Map (left 55%), full adjudication panel (right 45%). The first COA is auto-selected.
 
 **What to say:**
 
-> "Now you're in the adjudicator's seat. For each decision, you can approve, modify the parameters, or reject."
+> "Now you're in the adjudicator's seat. For each Course of Action, you'll see a detailed situation assessment, key considerations, and then the computational combat analysis. You can approve, modify the parameters, or reject each COA."
 
-**Walk through Decision 1 — Maritime Strike:**
+**Walk through COA 1 — Maritime Strike:**
 
-1. **Show the combat assessment** — Success probability, expected casualties, duration estimate
-2. **Show the recommendations** — Tactical (coordinate with air wing), Risk (12 minutes in enemy missile envelope), Intelligence (degraded Red radar)
-3. **Click "Modify"** — this reveals parameter sliders
-   - Adjust the "Attacker Effectiveness" slider up slightly — watch the success probability update in real time
-   - > "The adjudicator can adjust parameters based on factors the model doesn't capture — for example, if we know the enemy radar is degraded, we might increase our effectiveness estimate."
-4. **Click "Approve"** (or "Approve Modified" if you adjusted parameters)
+1. **Read the Situation paragraph** aloud or paraphrase — it sets the scene: Red surface group tracking south, SIGINT indicates degraded radar on the lead destroyer, narrow window of opportunity
+2. **Read the Key Considerations** — USS Mustin will be in the YJ-62 envelope for 12 minutes, CSG air wing can provide SEAD but timing is critical, rejecting preserves surprise but Red keeps closing
+3. **Scroll to the Combat Assessment** — Success probability, expected casualties, duration estimate
+4. **Show the Recommendations** — Tactical (coordinate with air wing), Risk (12 minutes in enemy missile envelope), Intelligence (degraded Red radar)
+5. **Click "Modify COA"** — this reveals parameter sliders with gold thumb controls
+   - Adjust the "Attacker Effectiveness" slider up — watch the success probability and casualty numbers update in real time above, with delta indicators showing the change
+   - > "The adjudicator can adjust parameters based on factors the model doesn't capture — for example, if intelligence confirms the enemy radar is degraded, we increase our effectiveness estimate and the model recalculates immediately."
+   - Point out the **"LIVE — ADJUSTING PARAMETERS"** badge and the baseline markers on each slider
+6. **Click "Approve Modified COA"** (or "Approve COA" if you cancel the modification)
 
-**Walk through Decision 2 — Ground Reinforcement:**
-- Briefly show the different domain (ground) and different recommendations
-- **Let the audience decide**: "Should we approve or reject this one?"
+**Walk through COA 2 — Ground Reinforcement:**
+- Scroll through the **Situation** (Marines on Thitu for 72 hours, fatigue climbing, supply depot critically low) and **Key Considerations** (6-8 hour vulnerability window, Thitu drops to 35% defense)
+- > "Notice how the system links the supply data from Step 1 to the tactical decision here — the forward depot's ammunition at 45% directly informs whether this repositioning is sustainable."
+- **Let the audience decide**: "Given these considerations, should we approve or reject this COA?"
 - Execute their choice
 
-**Walk through Decision 3 — Supply Convoy:**
-- Point out this is the riskiest decision (58% success)
-- Show the critical logistics warning about 72-hour supply deadline
+**Walk through COA 3 — Supply Convoy:**
+- Read the situation — multiple supply categories approaching critical thresholds, Type 039A submarine in the transit path
+- Point out the key consideration: if the convoy is lost, ground forces face a cascading readiness crisis by Day 4
+- Show the critical logistics recommendation about the 72-hour supply deadline
 - **Let the audience decide again**
 
 **Key talking point after all three:**
 
-> "We've now adjudicated across three domains — maritime, ground, and logistics — with each decision informed by computational models but ultimately made by a human adjudicator."
+> "We've now adjudicated three COAs across three domains — maritime, ground, and logistics. Each one was informed by computational models, enriched with situational context, and ultimately decided by a human adjudicator. That's the human-in-the-loop approach."
 
 **Action**: Click **"View Outcomes & What-If"** (appears after all decisions are adjudicated)
 
